@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Saravana Industries</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <style>
+    body { background-color: #fbf7f1; }
+    .brand-green { color: #0f5132; }
+    .brand-emerald { background-color: #064e3b; }
+    .pill { background: linear-gradient(90deg,#f3efe6,#e6f0e9); }
+  </style>
+</head>
+<body class="antialiased text-brand-green">
+
+<div id="root"></div>
+
+<script type="text/javascript">
+// React single-file app using CDN (no build step required)
+// Uses Tailwind Play CDN
+
+const e = React.createElement;
+
+function Header() {
+  return e('header',{className:'p-4 shadow-md bg-amber-50'},
+    e('div',{className:'max-w-6xl mx-auto flex items-center justify-between'},
+      e('div',{className:'flex items-center gap-3'},
+        e('div',{className:'w-12 h-12 rounded-lg bg-emerald-800 flex items-center justify-center text-white font-semibold'}, 'SI'),
+        e('div',null,
+          e('h1',{className:'text-xl font-bold brand-green'}, 'Saravana Industries'),
+          e('p',{className:'text-sm text-emerald-700'}, 'Sengra — Wet Grinder Stones')
+        )
+      ),
+      e('nav',{className:'hidden md:flex gap-6 text-sm'},
+        e('a',{href:'#home',className:'hover:underline'}, 'Home'),
+        e('a',{href:'#about',className:'hover:underline'}, 'About'),
+        e('a',{href:'#products',className:'hover:underline'}, 'Products'),
+        e('a',{href:'#gallery',className:'hover:underline'}, 'Gallery'),
+        e('a',{href:'#contact',className:'hover:underline'}, 'Contact')
+      ),
+      e('div',{className:'md:hidden'}, 'Menu')
+    )
+  );
+}
+
+function Hero(){
+  return e('section',{id:'home',className:'bg-amber-50 py-12'},
+    e('div',{className:'max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center'},
+      e('div',null,
+        e('h2',{className:'text-3xl md:text-4xl font-extrabold brand-green'}, 'Crafting Quality, Grinding Perfection'),
+        e('p',{className:'mt-4 text-emerald-700'}, 'Saravana Industries (Sengra) manufactures precision wet grinder stones with 20+ years of experience. Durable, reliable, and factory-direct.'),
+        e('div',{className:'mt-6 flex gap-3'},
+          e('a',{href:'#contact',className:'inline-block px-5 py-3 bg-emerald-800 text-white rounded-lg shadow'}, 'Get a Quote'),
+          e('a',{href:'#gallery',className:'inline-block px-5 py-3 border rounded-lg text-emerald-800'}, 'View Gallery')
+        ),
+        e('div',{className:'mt-4 text-sm text-emerald-600'}, 
+          'Email: ', e('a',{href:'mailto:ranjansenthil20020523@gmail.com', className:'underline'}, 'ranjansenthil20020523@gmail.com'), '  |  Phone: ',
+          e('a',{href:'tel:+919500419948', className:'underline'}, '+91 95004 19948')
+        )
+      ),
+      e('div',{className:'rounded-lg overflow-hidden shadow-lg'},
+        e('img',{src:'images/factory1.jpg', alt:'Factory inventory', className:'w-full h-80 object-cover'})
+      )
+    )
+  );
+}
+
+function About(){
+  return e('section',{id:'about',className:'max-w-6xl mx-auto px-6 py-12'},
+    e('div',{className:'grid md:grid-cols-2 gap-8 items-center'},
+      e('div',null,
+        e('h3',{className:'text-2xl font-semibold brand-green'}, 'About Saravana Industries'),
+        e('p',{className:'mt-4 text-emerald-700'}, 'We are expert manufacturers of high-quality wet grinder stones with over 20 years of experience. From raw material sourcing to final inspection, we control every step.'),
+        e('div',{className:'mt-6 grid sm:grid-cols-2 gap-4'},
+          e('div',{className:'p-4 bg-white rounded-lg border'},
+            e('h4',{className:'font-semibold brand-green'}, 'Precision at Every Step'),
+            e('p',{className:'text-sm text-emerald-700 mt-2'}, 'We use calipers and precision tools to measure every stone for perfect fit and performance.')
+          ),
+          e('div',{className:'p-4 bg-white rounded-lg border'},
+            e('h4',{className:'font-semibold brand-green'}, 'Ready for Any Order'),
+            e('p',{className:'text-sm text-emerald-700 mt-2'}, 'Large inventory and bulk dispatch capability for distributors and retailers.')
+          )
+        )
+      ),
+      e('div',{className:'space-y-4'},
+        e('img',{src:'images/measure.jpg', alt:'Precision tools', className:'w-full h-56 object-cover rounded-lg shadow'}),
+        e('img',{src:'images/product-1.jpg', alt:'Finished stones', className:'w-full h-56 object-cover rounded-lg shadow'})
+      )
+    )
+  );
+}
+
+function Products(){
+  return e('section',{id:'products',className:'bg-amber-50 py-12'},
+    e('div',{className:'max-w-6xl mx-auto px-6'},
+      e('h3',{className:'text-2xl font-semibold brand-green'}, 'Products & Services'),
+      e('p',{className:'mt-2 text-emerald-700'}, 'We produce a variety of wet grinder stones for tabletop and commercial wet grinders. Custom sizes available.'),
+      e('div',{className:'mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6'},
+        e(Card,{title:'Tabletop Grinder Stones', desc:'Perfect fit for tabletop models. Balanced for smooth grinding.', img:'images/stone1.jpg'}),
+        e(Card,{title:'Commercial Stones', desc:'Heavy-duty stones for industrial grinders.', img:'images/stone2.jpg'}),
+        e(Card,{title:'Custom Sizes', desc:'Cut and finished to client specifications.', img:'images/stone3.jpg'}),
+        e(Card,{title:'Polishing & Finishing', desc:'Precision surface finishes for long life.', img:'images/measure.jpg'})
+      )
+    )
+  );
+}
+
+function Card(props){
+  return e('div',{className:'p-4 bg-white rounded-lg border'},
+    e('img',{src:props.img, alt:props.title, className:'w-full h-36 object-cover rounded-md'}),
+    e('h4',{className:'mt-3 font-semibold brand-green'}, props.title),
+    e('p',{className:'text-sm text-emerald-700 mt-2'}, props.desc)
+  );
+}
+
+function Gallery(){
+  const imgs = ['images/gallery-1.jpg','images/gallery-2.jpg','images/gallery-3.jpg','images/gallery-4.jpg'];
+  return e('section',{id:'gallery',className:'max-w-6xl mx-auto px-6 py-12'},
+    e('h3',{className:'text-2xl font-semibold brand-green'}, 'Gallery'),
+    e('p',{className:'mt-2 text-emerald-700'}, 'A glimpse inside our factory and finished products.'),
+    e('div',{className:'mt-6 grid grid-cols-2 md:grid-cols-4 gap-3'},
+      imgs.map((src,i)=> e('div',{key:i,className:'h-36 bg-gray-100 rounded-lg overflow-hidden border'}, e('img',{src:src, alt:'Gallery '+i, className:'w-full h-full object-cover'})))
+    )
+  );
+}
+
+function Contact(){
+  return e('section',{id:'contact',className:'bg-white py-12'},
+    e('div',{className:'max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-start'},
+      e('div',null,
+        e('h3',{className:'text-2xl font-semibold brand-green'}, 'Get in Touch'),
+        e('p',{className:'mt-2 text-emerald-700'}, 'Have a project in mind? Fill the form or reach us directly using the contact details below.'),
+        e('div',{className:'mt-6 text-sm text-emerald-700 space-y-2'},
+          e('div',null, e('strong',null,'Email: '), e('a',{href:'mailto:ranjansenthil20020523@gmail.com', className:'underline'}, 'ranjansenthil20020523@gmail.com')),
+          e('div',null, e('strong',null,'Phone: '), e('a',{href:'tel:+919500419948', className:'underline'}, '+91 95004 19948')),
+          e('div',null, e('strong',null,'Office: '), '10/1G, Rangasamy Gounden Pudur, Coimbatore, Tamil Nadu 641062')
+        ),
+        e('div',{className:'mt-6'},
+          e('iframe',{title:'Saravana Industries - location', className:'w-full h-56 border rounded-lg', src:'https://www.google.com/maps?q=10.1,+Rangasamy+Gouden+Pudur+Coimbatore&output=embed'})
+        )
+      ),
+      e('div',null,
+        e('form',{onSubmit:(ev)=>{ev.preventDefault(); alert('Thanks! Please email us at ranjansenthil20020523@gmail.com or call +91 95004 19948');}, className:'space-y-4 bg-amber-50 p-6 rounded-lg border'},
+          e('div',null, e('label',{className:'text-sm font-medium text-emerald-900'}, 'Your Name'), e('input',{name:'name', required:true, className:'mt-1 w-full rounded-md border px-3 py-2 text-sm'})),
+          e('div',null, e('label',{className:'text-sm font-medium text-emerald-900'}, 'Your Email'), e('input',{name:'email', type:'email', required:true, className:'mt-1 w-full rounded-md border px-3 py-2 text-sm'})),
+          e('div',null, e('label',{className:'text-sm font-medium text-emerald-900'}, 'Message'), e('textarea',{name:'message', rows:5, required:true, className:'mt-1 w-full rounded-md border px-3 py-2 text-sm'})),
+          e('div',{className:'flex gap-2'}, e('button',{type:'submit', className:'px-4 py-2 bg-emerald-800 text-white rounded-lg'}, 'Send Message'), e('button',{type:'reset', className:'px-4 py-2 border rounded-lg'}, 'Reset'))
+        ),
+        e('div',{className:'mt-6 flex items-center gap-3'},
+          e('a',{href:'https://wa.me/919500419948', target:'_blank', className:'inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded'}, 'WhatsApp'),
+          e('a',{href:'mailto:ranjansenthil20020523@gmail.com', className:'inline-block text-sm text-emerald-800 underline'}, 'Email Us')
+        )
+      )
+    )
+  );
+}
+
+function Footer(){ return e('footer',{className:'bg-emerald-900 text-amber-50 py-6 mt-10'}, e('div',{className:'max-w-6xl mx-auto px-6 flex items-center justify-between'}, e('div',null, e('div',{className:'font-bold'}, 'Saravana Industries'), e('div',{className:'text-xs text-amber-100'}, 'Manufacturers of wet grinder stones — Sengra')), e('div',{className:'text-sm text-amber-100'}, '© '+ new Date().getFullYear() +' Saravana Industries'))); }
+
+function App(){ 
+  return e(React.Fragment,null, e(Header), e(Hero), e(About), e(Products), e(Gallery), e(Contact), e(Footer));
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(e(App));
+</script>
+
+</body>
+</html>
